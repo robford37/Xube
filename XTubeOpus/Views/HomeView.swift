@@ -16,11 +16,16 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 56) {
-                if let spotlight {
-                    HeroBanner(video: spotlight, queue: videos)
-                } else {
-                    // Leaves room for the tab bar, which floats over the hero.
-                    Color.clear.frame(height: 160)
+                ZStack(alignment: .top) {
+                    if let spotlight {
+                        HeroBanner(video: spotlight, queue: videos)
+                    } else {
+                        // Leaves room for the floating tab bar and standalone refresh header.
+                        Color.clear.frame(height: 230)
+                    }
+                    homeHeader
+                        .padding(.top, 148)
+                        .padding(.horizontal, Theme.margin)
                 }
 
                 filterBar
@@ -30,6 +35,17 @@ struct HomeView: View {
                 }
 
                 grid.padding(.horizontal, Theme.margin)
+
+                #if DEBUG
+                if let uiTestState = model.uiTestState {
+                    Text("\(uiTestState.requestCount)")
+                        .font(.caption2)
+                        .opacity(0.01)
+                        .frame(width: 1, height: 1)
+                        .accessibilityIdentifier("uiTest.requestCount")
+                        .accessibilityLabel("\(uiTestState.requestCount)")
+                }
+                #endif
             }
             .padding(.bottom, 80)
         }
@@ -46,6 +62,16 @@ struct HomeView: View {
     }
 
     // MARK: - Content
+
+    private var homeHeader: some View {
+        FeedRefreshHeader(
+            isRefreshing: isRefreshingCurrentFilter,
+            lastUpdated: currentLastUpdated,
+            identifier: "home.refresh"
+        ) {
+            await refreshCurrentFilter()
+        }
+    }
 
     private var selectedChannel: XChannel? {
         guard case .channel(let id) = filter else { return nil }
@@ -104,8 +130,13 @@ struct HomeView: View {
                 StatusMessage(
                     symbol: "wifi.exclamationmark", title: "Couldn’t load videos", detail: failure, actionTitle: "Try Again"
                 ) { Task { await model.feeds.refreshAll(force: true) } }
-            } else {
+            } else if model.feeds.isRefreshing || !hasLoadedAnyChannel {
                 PlaceholderGrid()
+            } else {
+                StatusMessage(
+                    symbol: "film", title: "No videos yet",
+                    detail: "None of your channels have posted videos recently."
+                )
             }
         } else {
             VStack(spacing: 48) {
@@ -117,6 +148,10 @@ struct HomeView: View {
                 )
             }
         }
+    }
+
+    private var hasLoadedAnyChannel: Bool {
+        model.feeds.subscriptions.contains { model.feeds.feed(for: $0).status == .loaded }
     }
 
     private var firstFailure: String? {
@@ -151,6 +186,14 @@ struct HomeView: View {
         }
     }
 
+    private var currentLastUpdated: Date? {
+        switch filter {
+        case .all: model.feeds.lastUpdatedAt
+        case .following: model.feeds.following.loadedAt
+        case .channel: selectedChannel.flatMap { model.feeds.feed(for: $0).loadedAt }
+        }
+    }
+
     /// Fetches the feed on screen again even when it was loaded moments ago. A failed fetch keeps what is already shown.
     private func refreshCurrentFilter() async {
         switch filter {
@@ -166,19 +209,10 @@ struct HomeView: View {
     // MARK: - Filters
 
     private var filterBar: some View {
-        HStack(spacing: 28) {
-            filterPills
-            RefreshButton(isRefreshing: isRefreshingCurrentFilter) { await refreshCurrentFilter() }
-        }
-        .padding(.trailing, Theme.margin)
-        .focusSection()
-    }
-
-    private var filterPills: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 22) {
-                pill("All Channels", for: .all)
-                if model.account.isSignedIn { pill("Following", for: .following) }
+                pill("All Channels", for: .all, identifier: "home.filter.all")
+                if model.account.isSignedIn { pill("Following", for: .following, identifier: "home.filter.following") }
                 ForEach(model.feeds.subscriptions) { channel in
                     Button { filter = .channel(channel.id) } label: {
                         HStack(spacing: 14) {
@@ -188,18 +222,21 @@ struct HomeView: View {
                     }
                     .buttonStyle(PillButtonStyle(kind: filter == .channel(channel.id) ? .selected : .standard))
                     .accessibilityAddTraits(filter == .channel(channel.id) ? .isSelected : [])
+                    .accessibilityIdentifier("home.filter.channel.\(channel.id)")
                 }
             }
             .padding(.horizontal, Theme.margin)
         }
         .scrollIndicators(.hidden)
         .scrollClipDisabled()
+        .focusSection()
     }
 
-    private func pill(_ title: String, for value: Filter) -> some View {
-        Button(title) { filter = value }
-            .buttonStyle(PillButtonStyle(kind: filter == value ? .selected : .standard))
-            .accessibilityAddTraits(filter == value ? .isSelected : [])
+    private func pill(_ title: String, for target: Filter, identifier: String) -> some View {
+        Button(title) { filter = target }
+            .buttonStyle(PillButtonStyle(kind: filter == target ? .selected : .standard))
+            .accessibilityAddTraits(filter == target ? .isSelected : [])
+            .accessibilityIdentifier(identifier)
     }
 }
 

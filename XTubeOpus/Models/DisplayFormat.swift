@@ -23,6 +23,13 @@ enum DisplayFormat {
         }
     }
 
+    /// "Updated just now", "Updated 5m ago", or "Updated Dec 27".
+    static func updated(_ date: Date, now: Date = Date()) -> String {
+        let label = relative(date, now: now)
+        if label == "Just now" { return "Updated just now" }
+        return "Updated \(label)"
+    }
+
     static func count(_ value: Int) -> String {
         func short(_ divisor: Double, _ suffix: String) -> String {
             let scaled = (Double(value) / divisor * 10).rounded(.down) / 10

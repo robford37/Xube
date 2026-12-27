@@ -53,7 +53,8 @@ The project and target names still say `XTubeOpus`. The name shown on your Apple
 - **Home** shows videos from your channels, and your Following feed once you are signed in.
 - **Live** shows live broadcasts.
 - **Channels** lists the channels you follow in Xube. Open a channel to see its videos.
-- **Refresh**: Home, Live, Channels, and each channel's page have a **Refresh** button. Select it with the Siri Remote to reload that feed on demand. It shows "Refreshing" while it works.
+- **Refresh**: Home and Live have a standalone **Refresh** button at the top right, below the tab bar, next to a line such as "Updated just now". Channels and each channel's page keep **Refresh** in their header. Select it with the Siri Remote to reload that feed. While it works, the button shows a spinner and "Refreshing…".
+- **Back during playback**: while the video info and playback controls are showing, the first Back (Menu) press on the Siri Remote hides them and the video keeps playing full screen. Back leaves the video only when they are already hidden.
 - **Search** finds channels and videos. **Library** holds saved videos and watch history. **Settings** has playback options and can reset the channel list.
 
 The Apple TV works without an account. Signing in adds the Following feed and full channel histories.
@@ -75,6 +76,8 @@ From the command line, using any installed simulator:
 xcodebuild test -project XTubeOpus.xcodeproj -scheme XTubeOpus -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)'
 xcodebuild test -project XTubeOpus.xcodeproj -scheme XTubeOpusCompanion -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
+
+The `XTubeOpus` scheme runs the unit tests (`XTubeOpusTests`) and the UI tests (`XTubeOpusUITests`), which drive the Siri Remote in the Simulator.
 
 Use simulator names that exist on your Mac (`xcrun simctl list devices available`). The Simulator has no camera, so the iPhone scanner accepts a pasted pairing address instead.
 

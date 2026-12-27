@@ -10,11 +10,13 @@ struct LiveView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 64) {
-                HStack {
-                    Spacer()
-                    RefreshButton(isRefreshing: isRefreshing) { await refresh() }
+                FeedRefreshHeader(
+                    isRefreshing: isRefreshing,
+                    lastUpdated: lastUpdated,
+                    identifier: "live.refresh"
+                ) {
+                    await refresh()
                 }
-                .focusSection()
 
                 VStack(alignment: .leading, spacing: 30) {
                     SectionTitle(text: "Live Now")
@@ -52,6 +54,10 @@ struct LiveView: View {
 
     private var isRefreshing: Bool {
         model.feeds.isRefreshing || isRefreshingFollowing || model.feeds.following.status == .loading
+    }
+
+    private var lastUpdated: Date? {
+        [model.feeds.lastUpdatedAt, model.feeds.following.loadedAt].compactMap { $0 }.max()
     }
 
     /// Live and replays come from the channel feeds and, when signed in, from Following, so both are fetched again.

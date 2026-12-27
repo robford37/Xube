@@ -51,12 +51,15 @@ struct HeroBanner: View {
             Button { model.play(video, in: queue) } label: {
                 Label(isResumable ? "Resume" : "Watch Now", systemImage: "play.fill")
             }
+            .accessibilityIdentifier("home.hero.watch")
             Button { model.library.toggleSaved(video) } label: {
                 Label(isSaved ? "Saved" : "Save", systemImage: isSaved ? "bookmark.fill" : "bookmark")
             }
+            .accessibilityIdentifier("home.hero.save")
             Button { model.open(video.author) } label: {
                 Label("Open Channel", systemImage: "person.crop.circle")
             }
+            .accessibilityIdentifier("home.hero.channel")
         }
         .buttonStyle(PillButtonStyle())
         .frame(maxWidth: .infinity, alignment: .leading)

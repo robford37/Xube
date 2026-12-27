@@ -163,8 +163,13 @@ final class FeedStore {
         scheduleRebuild()
     }
 
+    /// Latest successful refresh timestamp across subscribed channels.
+    var lastUpdatedAt: Date? {
+        subscriptions.compactMap { channelFeeds[$0.id]?.loadedAt }.max()
+    }
+
     func refreshAll(force: Bool = false) async {
-        guard force || !isRefreshing else { return }
+        guard !isRefreshing else { return }
         isRefreshing = true
         defer { isRefreshing = false }
 

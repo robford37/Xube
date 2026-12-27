@@ -165,6 +165,7 @@ struct VideoShelf<Content: View>: View {
 /// Reloads the screen's feed on demand. It stays focusable while it works, so focus doesn't jump away mid-refresh.
 struct RefreshButton: View {
     let isRefreshing: Bool
+    var identifier: String = "refresh"
     let action: () async -> Void
 
     var body: some View {
@@ -178,11 +179,40 @@ struct RefreshButton: View {
                 } else {
                     Image(systemName: "arrow.clockwise")
                 }
-                Text(isRefreshing ? "Refreshing" : "Refresh")
+                Text(isRefreshing ? "Refreshing…" : "Refresh")
             }
         }
         .buttonStyle(PillButtonStyle())
         .accessibilityLabel(isRefreshing ? "Refreshing" : "Refresh")
-        .accessibilityIdentifier("refresh")
+        .accessibilityValue(isRefreshing ? "refreshing" : "idle")
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+/// Standalone top-right refresh header in its own focus section so it never sits inside a horizontal filter row.
+struct FeedRefreshHeader: View {
+    let isRefreshing: Bool
+    let lastUpdated: Date?
+    var identifier: String = "refresh"
+    let action: () async -> Void
+
+    var body: some View {
+        HStack(spacing: 24) {
+            Spacer()
+            if isRefreshing {
+                Text("Updating feed…")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Theme.secondaryText)
+            } else if let lastUpdated {
+                TimelineView(.periodic(from: .now, by: 30)) { context in
+                    Text(DisplayFormat.updated(lastUpdated, now: context.date))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            }
+            RefreshButton(isRefreshing: isRefreshing, identifier: identifier, action: action)
+        }
+        .frame(maxWidth: .infinity)
+        .focusSection()
     }
 }

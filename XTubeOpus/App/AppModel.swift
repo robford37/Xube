@@ -38,10 +38,34 @@ final class AppModel {
     var playback: PlaybackQueue?
     private(set) var toast: Toast?
 
+    #if DEBUG
+    let uiTestState: UITestState?
+    #endif
+
     @ObservationIgnored private var hasLaunched = false
     @ObservationIgnored private var toastTask: Task<Void, Never>?
 
     init() {
+        #if DEBUG
+        if let testSetup = UITestSupport.makeSetup() {
+            self.client = testSetup.client
+            self.account = AccountStore(client: testSetup.client)
+            self.feeds = FeedStore(client: testSetup.client, storage: testSetup.storage, cache: nil)
+            self.library = LibraryStore(storage: testSetup.storage)
+            self.preferences = Preferences(storage: testSetup.storage)
+            self.pairing = PairingController()
+            self.uiTestState = testSetup.state
+        } else {
+            let client = XClient()
+            self.client = client
+            account = AccountStore(client: client)
+            feeds = FeedStore(client: client)
+            library = LibraryStore()
+            preferences = Preferences()
+            pairing = PairingController()
+            self.uiTestState = nil
+        }
+        #else
         let client = XClient()
         self.client = client
         account = AccountStore(client: client)
@@ -49,6 +73,7 @@ final class AppModel {
         library = LibraryStore()
         preferences = Preferences()
         pairing = PairingController()
+        #endif
 
         pairing.onPaired = { [weak self] account in
             Task { [weak self] in await self?.completeSignIn(account) }

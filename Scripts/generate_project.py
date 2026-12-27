@@ -18,7 +18,7 @@ TV = {"SDKROOT": "appletvos", "SUPPORTED_PLATFORMS": "appletvos appletvsimulator
 PHONE = {"SDKROOT": "iphoneos", "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator", "TARGETED_DEVICE_FAMILY": "1,2", "IPHONEOS_DEPLOYMENT_TARGET": "17.0"}
 
 APPS = [
-    {"name": "XTubeOpus", "platform": TV, "tests": "XTubeOpusTests"},
+    {"name": "XTubeOpus", "platform": TV, "tests": "XTubeOpusTests", "ui_tests": "XTubeOpusUITests"},
     {"name": "XTubeOpusCompanion", "platform": PHONE, "tests": "XTubeOpusCompanionTests"},
 ]
 SHARED = "Shared"
@@ -151,6 +151,8 @@ def build_project():
     groups = [add_group(ROOT / SHARED)]
     for app in APPS:
         groups += [add_group(ROOT / app["name"]), add_group(ROOT / app["tests"])]
+        if "ui_tests" in app:
+            groups.append(add_group(ROOT / app["ui_tests"]))
     groups += [add_group(ROOT / "Scripts"), add_file(ROOT / "README.md")]
 
     root = identifier("PBXProject/project")
@@ -214,6 +216,26 @@ def build_project():
             },
         )
         attributes[test_target]["TestTargetID"] = app_target
+        if "ui_tests" in app:
+            ui_tests = app["ui_tests"]
+            ui_proxy = project.add(
+                "PBXContainerItemProxy", ui_tests, "PBXContainerItemProxy",
+                containerPortal=root, proxyType="1", remoteGlobalIDString=app_target, remoteInfo=name,
+            )
+            ui_dep = project.add("PBXTargetDependency", ui_tests, "PBXTargetDependency", target=app_target, targetProxy=ui_proxy)
+            ui_target = add_target(
+                ui_tests, "bundle.ui-testing", "xctest",
+                sources=paths_in(ui_tests, ".swift"), resources=[], dependencies=[ui_dep],
+                settings={
+                    **app["platform"], **signing,
+                    "GENERATE_INFOPLIST_FILE": "YES",
+                    "PRODUCT_BUNDLE_IDENTIFIER": f"com.electricrob.{ui_tests}",
+                    "PRODUCT_NAME": "$(TARGET_NAME)",
+                    "TEST_TARGET_NAME": name,
+                    "USES_XCTRUNNER": "YES",
+                },
+            )
+            attributes[ui_target]["TestTargetID"] = app_target
 
     product_group = project.add("PBXGroup", "Products", "Products", children=products, name="Products", sourceTree="<group>")
     main_group = project.add("PBXGroup", "main", "Main", children=groups + [product_group], sourceTree="<group>")
@@ -239,6 +261,13 @@ def buildable(name, extension, indent):
 
 def build_scheme(app):
     name, tests = app["name"], app["tests"]
+    ui_block = ""
+    if "ui_tests" in app:
+        ui_block = f"""
+         <TestableReference
+            skipped = "NO">
+{buildable(app["ui_tests"], "xctest", 12)}
+         </TestableReference>"""
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <Scheme
    LastUpgradeVersion = "1600"
@@ -269,7 +298,7 @@ def build_scheme(app):
          <TestableReference
             skipped = "NO">
 {buildable(tests, "xctest", 12)}
-         </TestableReference>
+         </TestableReference>{ui_block}
       </Testables>
    </TestAction>
    <LaunchAction

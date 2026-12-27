@@ -26,8 +26,7 @@ struct CinemaPlayerView: View {
                 nextVideoID: controller.nextVideo?.id,
                 isUpNextVisible: controller.upNext != nil,
                 isSaved: library.isSaved(controller.video),
-                onToggleSaved: { library.toggleSaved(controller.video) },
-                onExit: onExit
+                onToggleSaved: { library.toggleSaved(controller.video) }
             )
             .ignoresSafeArea()
             .disabled(isFailed)
@@ -35,7 +34,6 @@ struct CinemaPlayerView: View {
             overlay
         }
         .animation(.easeOut(duration: 0.3), value: controller.upNext?.video.id)
-        .onExitCommand(perform: onExit)
         .onAppear {
             controller.onFinished = onExit
             controller.start()
@@ -152,7 +150,6 @@ private struct PlayerHost: UIViewControllerRepresentable {
     let isUpNextVisible: Bool
     let isSaved: Bool
     let onToggleSaved: () -> Void
-    let onExit: () -> Void
 
     /// What the native controls currently show. Rebuilding a menu closes it, so that only happens on a change.
     struct ControlState: Equatable {
@@ -170,7 +167,7 @@ private struct PlayerHost: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIViewController(context: Context) -> PlayerContainerController {
-        PlayerContainerController(player: controller.player, onExit: onExit)
+        PlayerContainerController(player: controller.player)
     }
 
     func updateUIViewController(_ container: PlayerContainerController, context: Context) {
@@ -223,16 +220,12 @@ private struct PlayerHost: UIViewControllerRepresentable {
     }
 }
 
-/// Hosts the system player and claims the Menu/Back button.
-///
-/// Left alone, the first press only hides the transport bar and a second one is needed to leave.
-/// Here a gesture recognizer that every other Menu recognizer must wait for makes one press always enough.
-final class PlayerContainerController: UIViewController, UIGestureRecognizerDelegate {
+/// Hosts the system player so AVPlayerViewController handles Menu/Back natively:
+/// the first Menu press hides the transport/info overlay, and Menu when hidden exits playback.
+final class PlayerContainerController: UIViewController {
     let playerController = AVPlayerViewController()
-    private let onExit: () -> Void
 
-    init(player: AVPlayer, onExit: @escaping () -> Void) {
-        self.onExit = onExit
+    init(player: AVPlayer) {
         super.init(nibName: nil, bundle: nil)
         playerController.player = player
     }
@@ -243,41 +236,14 @@ final class PlayerContainerController: UIViewController, UIGestureRecognizerDele
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
+        view.accessibilityIdentifier = "player.container"
 
         addChild(playerController)
         playerController.view.frame = view.bounds
         playerController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(playerController.view)
         playerController.didMove(toParent: self)
-
-        let menuPress = UITapGestureRecognizer(target: self, action: #selector(menuPressed))
-        menuPress.allowedPressTypes = [Self.menuPressType]
-        menuPress.delegate = self
-        view.addGestureRecognizer(menuPress)
     }
 
     override var preferredFocusEnvironments: [UIFocusEnvironment] { [playerController] }
-
-    @objc private func menuPressed() {
-        onExit()
-    }
-
-    private static let menuPressType = NSNumber(value: UIPress.PressType.menu.rawValue)
-
-    func gestureRecognizer(
-        _ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer
-    ) -> Bool {
-        otherGestureRecognizer.allowedPressTypes.contains(Self.menuPressType)
-    }
-
-    // Reached when a press arrives through the responder chain instead of the recognizer.
-    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        guard !presses.contains(where: { $0.type == .menu }) else { return }
-        super.pressesBegan(presses, with: event)
-    }
-
-    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        guard !presses.contains(where: { $0.type == .menu }) else { return onExit() }
-        super.pressesEnded(presses, with: event)
-    }
 }

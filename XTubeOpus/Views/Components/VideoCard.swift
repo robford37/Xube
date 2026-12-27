@@ -22,6 +22,7 @@ struct VideoCard: View {
                 }
             }
             .accessibilityLabel(accessibilityText)
+            .accessibilityIdentifier("video.card.\(video.id)")
     }
 
     private var label: some View {

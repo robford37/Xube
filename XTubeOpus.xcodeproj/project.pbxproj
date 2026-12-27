@@ -11,6 +11,7 @@
 		0E4DE00E363727D1F4B2C364 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C781A99A36D20AB0A684CD66 /* SessionTests.swift */; };
 		112B7A66C9FBA66A75C378FD /* PairingLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DEA438BD643873BC6434DC5 /* PairingLinkTests.swift */; };
 		12DE9034A6A82D2C77C2830E /* XAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0D5D8F333F50C8E571BADE /* XAccount.swift */; };
+		1AD8D4E2079E978E4818A05A /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23B8549D3C8E9929B60ECDA /* UITestSupport.swift */; };
 		1DB15E22E44FE8216EECD968 /* TVPairingServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49C3530128B029F85DFA1FC /* TVPairingServer.swift */; };
 		20BF97593FEC4E6CF33BEE05 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D372AD49863F0426A9EE3E /* Theme.swift */; };
 		2554EC6E3BC56B0A1A988FE4 /* XClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03785D05E1E4FCC091343C9F /* XClient.swift */; };
@@ -72,6 +73,8 @@
 		BD45C047A2C19E3428D7A6F2 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71ED2F1199053877991B580C /* LibraryView.swift */; };
 		C190F519B09C3570F643025F /* PairingWebPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A26F132717BB03D69CCBCE59 /* PairingWebPage.swift */; };
 		C1B9FB7A7F667F1ADAADE901 /* BonjourTVBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9CDDDC69D0ABF1A66B24A85 /* BonjourTVBrowser.swift */; };
+		C39882E5403D32BD4EF394A0 /* HomeRefreshUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8503D8F5D365CA37B3735C79 /* HomeRefreshUITests.swift */; };
+		D1A2B3C4D5E6F708192A3B4C /* PlayerBackBehaviorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8091A2B3C /* PlayerBackBehaviorUITests.swift */; };
 		C4A23B8EC1C55FF1A4C7F2D0 /* RefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCA623DA980DA4F99189B2D /* RefreshTests.swift */; };
 		C5924CFD89AFEEB701106D37 /* SearchTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE0EF04A5FEDABC2014E2EB /* SearchTarget.swift */; };
 		CD3DA918EE9AA20F8ED5B482 /* FeedCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CF95C8C824BDCFF54FF6C3D /* FeedCache.swift */; };
@@ -101,6 +104,13 @@
 			remoteInfo = XTubeOpusCompanion;
 		};
 		9D2527DF6C805025D8ACD53C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 35C78E777BE22C908A3C1387 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00EF69704FEA7849057007DD /* XTubeOpus */;
+			remoteInfo = XTubeOpus;
+		};
+		D3264D449B2AFB9ECD2AFD66 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 35C78E777BE22C908A3C1387 /* Project object */;
 			proxyType = 1;
@@ -147,6 +157,8 @@
 		7DEA438BD643873BC6434DC5 /* PairingLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingLinkTests.swift; sourceTree = "<group>"; };
 		7E7781780A3CC0815EA9D874 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
 		7F8F2E160B2E2D1FB477A183 /* XTubeOpusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XTubeOpusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8503D8F5D365CA37B3735C79 /* HomeRefreshUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefreshUITests.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8091A2B3C /* PlayerBackBehaviorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBackBehaviorUITests.swift; sourceTree = "<group>"; };
 		8684E414B467473FB6C4CEE1 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
 		8B95CB57CC88DE30928FC43C /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
 		923FD78FEBF4ECE5ABBD3CE7 /* XTubeOpusCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XTubeOpusCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -164,6 +176,7 @@
 		ACB192E166A8D6EA5C0DD7E7 /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
 		AEB9A34230F131AA02C84BE5 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
 		B11BA85E12F9AB7B7E72A54A /* SignInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInTests.swift; sourceTree = "<group>"; };
+		B23B8549D3C8E9929B60ECDA /* UITestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
 		B23B96211331AA5C017873B1 /* PairingRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingRouter.swift; sourceTree = "<group>"; };
 		B3119DC619636CAD0771A927 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		B59438C50925BEE2C2236032 /* XLoginWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XLoginWebView.swift; sourceTree = "<group>"; };
@@ -177,6 +190,7 @@
 		CD82F4D87444FF47ADD4E8F0 /* VideoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCard.swift; sourceTree = "<group>"; };
 		CECA86B8B417796708FB79CD /* FeedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStore.swift; sourceTree = "<group>"; };
 		DC857186037C5797C90393D0 /* HTTPMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMessage.swift; sourceTree = "<group>"; };
+		DEFE56E5E5A34DAB3BD4937D /* XTubeOpusUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XTubeOpusUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0BE62BC93354CD0F8FB1B40 /* generate_project.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = generate_project.py; sourceTree = "<group>"; };
 		E3B4C3173F7898B7CD9E378D /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		E49C3530128B029F85DFA1FC /* TVPairingServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVPairingServer.swift; sourceTree = "<group>"; };
@@ -209,6 +223,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BF360C416E0781E1684076FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BF82DECDED76466033A28D64 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -232,6 +253,7 @@
 				5FCD675E2CF8E9513D841B01 /* Shared */,
 				0D018B34FECFB71DC4903599 /* XTubeOpus */,
 				ACF022150C15261DA6212E9F /* XTubeOpusTests */,
+				D244E43CEC00B63B7534A993 /* XTubeOpusUITests */,
 				F4C6341B59CEF5B1D2A4C0A0 /* XTubeOpusCompanion */,
 				CF476599D1C8252469F4165D /* XTubeOpusCompanionTests */,
 				EC8AC68D35BEFBD38EFF1BB2 /* Scripts */,
@@ -354,6 +376,7 @@
 			children = (
 				A11F6863ED4C6E4C8CF3DF66 /* XTubeOpus.app */,
 				7F8F2E160B2E2D1FB477A183 /* XTubeOpusTests.xctest */,
+				DEFE56E5E5A34DAB3BD4937D /* XTubeOpusUITests.xctest */,
 				923FD78FEBF4ECE5ABBD3CE7 /* XTubeOpusCompanion.app */,
 				087BF5A2D52543625AF7652C /* XTubeOpusCompanionTests.xctest */,
 			);
@@ -372,6 +395,7 @@
 			isa = PBXGroup;
 			children = (
 				E3B4C3173F7898B7CD9E378D /* AppModel.swift */,
+				B23B8549D3C8E9929B60ECDA /* UITestSupport.swift */,
 				0154C39782FF91272FA26843 /* XTubeOpusApp.swift */,
 			);
 			path = App;
@@ -421,6 +445,15 @@
 				C781A99A36D20AB0A684CD66 /* SessionTests.swift */,
 			);
 			path = XTubeOpusCompanionTests;
+			sourceTree = "<group>";
+		};
+		D244E43CEC00B63B7534A993 /* XTubeOpusUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8503D8F5D365CA37B3735C79 /* HomeRefreshUITests.swift */,
+				E1F2A3B4C5D6E7F8091A2B3C /* PlayerBackBehaviorUITests.swift */,
+			);
+			path = XTubeOpusUITests;
 			sourceTree = "<group>";
 		};
 		E4FC4035151DF5C85E93C6B3 /* App */ = {
@@ -539,6 +572,24 @@
 			productReference = 087BF5A2D52543625AF7652C /* XTubeOpusCompanionTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		F3DEF14808A3A71248F3BFC3 /* XTubeOpusUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B5873478FC3541231C1D3A2A /* Build configuration list for PBXNativeTarget "XTubeOpusUITests" */;
+			buildPhases = (
+				405C078564D016C011591935 /* Sources */,
+				BF360C416E0781E1684076FF /* Frameworks */,
+				80E26C702B858CD04A60509F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7EE35ED5ECD88FF98118E69E /* PBXTargetDependency */,
+			);
+			name = XTubeOpusUITests;
+			productName = XTubeOpusUITests;
+			productReference = DEFE56E5E5A34DAB3BD4937D /* XTubeOpusUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -553,6 +604,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					82440BE307298B2BADD956AE /* XTubeOpusTests */ = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 00EF69704FEA7849057007DD /* XTubeOpus */;
+					};
+					F3DEF14808A3A71248F3BFC3 /* XTubeOpusUITests */ = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = 00EF69704FEA7849057007DD /* XTubeOpus */;
 					};
@@ -580,6 +635,7 @@
 			targets = (
 				00EF69704FEA7849057007DD /* XTubeOpus */,
 				82440BE307298B2BADD956AE /* XTubeOpusTests */,
+				F3DEF14808A3A71248F3BFC3 /* XTubeOpusUITests */,
 				520B7AA87F76EE95B0D0AE52 /* XTubeOpusCompanion */,
 				D1F24A048F100F7EE6656301 /* XTubeOpusCompanionTests */,
 			);
@@ -595,6 +651,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		536C2EC3B7FF46E0EB964CCA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80E26C702B858CD04A60509F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -620,6 +683,15 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		405C078564D016C011591935 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C39882E5403D32BD4EF394A0 /* HomeRefreshUITests.swift in Sources */,
+				D1A2B3C4D5E6F708192A3B4C /* PlayerBackBehaviorUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		572D5FF7CB16C9ED81AC2C95 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -678,6 +750,7 @@
 				A542E42593BA2E5E30C18C5F /* XSessionVerifier.swift in Sources */,
 				5A049D6EBB746832DEFA91EC /* XWeb.swift in Sources */,
 				82DEEDC99F9F14BC934124BE /* AppModel.swift in Sources */,
+				1AD8D4E2079E978E4818A05A /* UITestSupport.swift in Sources */,
 				74FAA91A23B232E0ABCC11AC /* XTubeOpusApp.swift in Sources */,
 				7D26FADBB8904D8044833CD7 /* DisplayFormat.swift in Sources */,
 				77314FEF0F5E409DD27AFBFC /* PlaybackProgress.swift in Sources */,
@@ -732,6 +805,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		7EE35ED5ECD88FF98118E69E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00EF69704FEA7849057007DD /* XTubeOpus */;
+			targetProxy = D3264D449B2AFB9ECD2AFD66 /* PBXContainerItemProxy */;
+		};
 		C6F5DCF4F7674CA0A1C80BFC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 00EF69704FEA7849057007DD /* XTubeOpus */;
@@ -783,6 +861,23 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		34E2EEB77BD2207CCC16A42D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.electricrob.XTubeOpusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = XTubeOpus;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				USES_XCTRUNNER = YES;
+			};
+			name = Debug;
 		};
 		3B5D0C38D363AA03741718DD /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -947,6 +1042,23 @@
 			};
 			name = Debug;
 		};
+		D50FD3681F39FC28F23DEA3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.electricrob.XTubeOpusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = XTubeOpus;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				USES_XCTRUNNER = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -991,6 +1103,15 @@
 			buildConfigurations = (
 				3B5D0C38D363AA03741718DD /* Debug */,
 				A6A35B613EDA4B0954EB8D69 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B5873478FC3541231C1D3A2A /* Build configuration list for PBXNativeTarget "XTubeOpusUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34E2EEB77BD2207CCC16A42D /* Debug */,
+				D50FD3681F39FC28F23DEA3A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

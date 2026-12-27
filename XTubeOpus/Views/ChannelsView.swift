@@ -18,7 +18,7 @@ struct ChannelsView: View {
                     Button { isAddingChannel = true } label: { Label("Add Channel", systemImage: "plus") }
                         .buttonStyle(PillButtonStyle())
                     Spacer()
-                    RefreshButton(isRefreshing: isRefreshing) { await refresh() }
+                    RefreshButton(isRefreshing: isRefreshing, identifier: "channels.refresh") { await refresh() }
                 }
                 .focusSection()
 

@@ -13,6 +13,7 @@ final class RefreshTests: XCTestCase {
         private var posts: [Int] = []
         private var failing = false
         private var timelineRequests = 0
+        private var delaySeconds: TimeInterval = 0
 
         /// Hours ago of each post X currently lists, newest first.
         var newestFirst: [Int] {
@@ -25,11 +26,22 @@ final class RefreshTests: XCTestCase {
             set { lock.withLock { failing = newValue } }
         }
 
+        var delay: TimeInterval {
+            get { lock.withLock { delaySeconds } }
+            set { lock.withLock { delaySeconds = newValue } }
+        }
+
         var requests: Int { lock.withLock { timelineRequests } }
 
         func reply() -> Reply {
-            lock.withLock {
+            let sleepDuration = lock.withLock { () -> TimeInterval in
                 timelineRequests += 1
+                return delaySeconds
+            }
+            if sleepDuration > 0 {
+                Thread.sleep(forTimeInterval: sleepDuration)
+            }
+            return lock.withLock {
                 guard !failing else { return Reply(status: 500) }
                 let posts = self.posts.map { hoursAgo in
                     Fixtures.post(
@@ -134,5 +146,79 @@ final class RefreshTests: XCTestCase {
         server.isFailing = true
         await store.refreshAll(force: true)
         XCTAssertEqual(captions(store), ["Post 1"])
+    }
+
+    func testConcurrentForcedRefreshAllDoesNotDuplicateFetchOrClearIsRefreshingEarly() async {
+        let baselineServer = Server()
+        baselineServer.newestFirst = [1]
+        let baselineStore = makeStore(baselineServer, name: #function + ".baseline")
+        await baselineStore.refreshAll(force: true)
+        let requestsPerRefresh = baselineServer.requests
+        XCTAssertGreaterThan(requestsPerRefresh, 0)
+
+        let server = Server()
+        server.newestFirst = [1]
+        server.delay = 0.25
+        let store = makeStore(server)
+
+        let first = Task { await store.refreshAll(force: true) }
+        try? await Task.sleep(for: .milliseconds(40))
+        XCTAssertTrue(store.isRefreshing, "first refresh should still be in flight")
+
+        let second = Task { await store.refreshAll(force: true) }
+        await second.value
+        XCTAssertTrue(store.isRefreshing, "second overlapping call must not prematurely clear isRefreshing")
+
+        await first.value
+        XCTAssertFalse(store.isRefreshing)
+        XCTAssertEqual(server.requests, requestsPerRefresh, "overlapping refreshAll must not trigger a duplicate network request")
+    }
+
+    func testRepeatedForcedRefreshAllFetchesEachTimeAndUpdatesTimestamp() async {
+        let server = Server()
+        server.newestFirst = [2]
+        let store = makeStore(server)
+
+        await store.refreshAll(force: true)
+        let firstCount = server.requests
+        let firstTimestamp = store.lastUpdatedAt
+        XCTAssertNotNil(firstTimestamp)
+
+        try? await Task.sleep(for: .milliseconds(20))
+        server.newestFirst = [1, 2]
+        await store.refreshAll(force: true)
+        let secondCount = server.requests
+        let secondTimestamp = store.lastUpdatedAt
+        XCTAssertGreaterThan(secondCount, firstCount)
+        XCTAssertNotNil(secondTimestamp)
+        XCTAssertGreaterThanOrEqual(secondTimestamp!, firstTimestamp!)
+
+        server.newestFirst = [0, 1, 2]
+        await store.refreshAll(force: true)
+        XCTAssertGreaterThan(server.requests, secondCount)
+        XCTAssertEqual(captions(store), ["Post 0", "Post 1", "Post 2"])
+    }
+
+    func testEmptyFeedRefreshSucceedsAndRecoversWhenVideosArrive() async {
+        let server = Server()
+        server.newestFirst = []
+        let store = makeStore(server)
+
+        await store.refreshAll(force: true)
+        XCTAssertTrue(store.allVideos.isEmpty)
+        XCTAssertFalse(store.isRefreshing)
+        XCTAssertNotNil(store.lastUpdatedAt)
+
+        server.newestFirst = [0]
+        await store.refreshAll(force: true)
+        XCTAssertEqual(captions(store), ["Post 0"])
+        XCTAssertFalse(store.isRefreshing)
+    }
+
+    func testDisplayFormatUpdatedLabel() {
+        let now = Fixtures.referenceDate
+        XCTAssertEqual(DisplayFormat.updated(now.addingTimeInterval(-10), now: now), "Updated just now")
+        XCTAssertEqual(DisplayFormat.updated(now.addingTimeInterval(-300), now: now), "Updated 5m ago")
+        XCTAssertEqual(DisplayFormat.updated(now.addingTimeInterval(-7200), now: now), "Updated 2h ago")
     }
 }

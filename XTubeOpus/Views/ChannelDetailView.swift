@@ -72,7 +72,7 @@ struct ChannelDetailView: View {
                         Label(isSubscribed ? "Subscribed" : "Subscribe", systemImage: isSubscribed ? "checkmark" : "plus")
                     }
                     .buttonStyle(PillButtonStyle(kind: isSubscribed ? .selected : .standard))
-                    RefreshButton(isRefreshing: feed.status == .loading) {
+                    RefreshButton(isRefreshing: feed.status == .loading, identifier: "channel.refresh") {
                         await model.feeds.load(details, force: true)
                     }
                 }

@@ -47,6 +47,16 @@
                ReferencedContainer = "container:XTubeOpus.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F3DEF14808A3A71248F3BFC3"
+               BuildableName = "XTubeOpusUITests.xctest"
+               BlueprintName = "XTubeOpusUITests"
+               ReferencedContainer = "container:XTubeOpus.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
